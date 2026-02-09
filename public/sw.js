@@ -39,7 +39,7 @@ self.addEventListener("push", function (event) {
   ];
 
   event.waitUntil(
-    self.registration.showNotification(data.title || "ChitWise", options)
+    self.registration.showNotification(data.title || "ChitWise", options),
   );
 });
 
@@ -62,7 +62,7 @@ self.addEventListener("notificationclick", function (event) {
           }
         }
         return clients.openWindow(targetUrl);
-      })
+      }),
   );
 });
 
@@ -79,6 +79,6 @@ self.addEventListener("pushsubscriptionchange", function (event) {
             newSubscription: subscription.toJSON(),
           }),
         });
-      })
+      }),
   );
 });
