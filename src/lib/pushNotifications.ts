@@ -89,7 +89,7 @@ export async function subscribeToPush(): Promise<PushSubscription | null> {
         });
 
         const token = localStorage.getItem('member_token');
-        await fetch(`${API_BASE_URL}/api/push/subscribe`, {
+        await fetch(`${API_BASE_URL}/api/member/push/subscribe`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -116,7 +116,7 @@ export async function unsubscribeFromPush(): Promise<boolean> {
         if (!subscription) return true;
 
         const token = localStorage.getItem('member_token');
-        await fetch(`${API_BASE_URL}/api/push/subscribe`, {
+        await fetch(`${API_BASE_URL}/api/member/push/subscribe`, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',

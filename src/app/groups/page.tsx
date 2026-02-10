@@ -138,6 +138,21 @@ export default function MemberGroupsPage() {
 
                                     {/* Status Badge */}
                                     <div className="mt-3 flex items-center gap-2">
+                                        {sub.paymentStatus && (
+                                            <span className={`inline-flex items-center px-2 py-0.5 text-[10px] font-semibold rounded-full ${
+                                                sub.paymentStatus === 'ALL_CLEAR' ? 'bg-emerald-500/10 text-emerald-400' :
+                                                sub.paymentStatus === 'NOT_STARTED' ? 'bg-zinc-500/10 text-zinc-400' :
+                                                sub.paymentStatus === 'DUE' ? 'bg-amber-500/10 text-amber-400' :
+                                                sub.paymentStatus === 'OVERDUE' ? 'bg-rose-500/10 text-rose-400' :
+                                                'bg-zinc-500/10 text-zinc-400'
+                                            }`}>
+                                                {sub.paymentStatus === 'ALL_CLEAR' ? '✓ All Clear' :
+                                                 sub.paymentStatus === 'NOT_STARTED' ? 'Not Started' :
+                                                 sub.paymentStatus === 'DUE' ? 'Due' :
+                                                 sub.paymentStatus === 'OVERDUE' ? 'Overdue' :
+                                                 sub.paymentStatus}
+                                            </span>
+                                        )}
                                         <span className={`inline-flex items-center px-2 py-0.5 text-[10px] font-semibold rounded-full ${
                                             sub.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-400' :
                                             sub.status === 'CLOSED' ? 'bg-zinc-500/10 text-zinc-400' :

@@ -102,6 +102,8 @@ export const profileApi = {
     get: () => api<any>('/api/member/profile'),
     update: (data: { name?: string; email?: string; address?: string }) =>
         api<any>('/api/member/profile', { method: 'PUT', body: data }),
+    changePin: (currentPin: string, newPin: string) =>
+        api<any>('/api/member/auth/change-pin', { method: 'PUT', body: { currentPin, newPin } }),
 };
 
 // Member Notifications API
